@@ -22,9 +22,7 @@ while True:
                 new_id = 1
 
             while True:
-                vehicle_type = input(
-                    "Nhập loại xe (1 - Xe máy | 2 - Ô tô): "
-                ).strip()
+                vehicle_type = input("Nhập loại xe (1 - Xe máy | 2 - Ô tô): ").strip()
 
                 if vehicle_type == "1":
                     vehicle_type = "Xe máy"
@@ -67,16 +65,15 @@ while True:
                 print("Không có xe nào trong bãi!")
                 continue
             search_id = input("Nhập ID xe cần tìm: ")
-
             found = False
 
             for vehicle in parking_list:
-                if vehicle["id"] == search_id:
+                if vehicle["id"] == int(search_id):
+                    found = True
                     print("\nThông tin xe:")
                     print(f"ID: {vehicle['id']}")
                     print(f"Loại xe: {vehicle['vehicle_type']}")
                     print(f"Chủ xe: {vehicle['vehicle_owner']}")
-                    found = True
                     break
 
             if not found:
